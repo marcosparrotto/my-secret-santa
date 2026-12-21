@@ -62,6 +62,6 @@ Separar desenvolvimento, preview e produção, com dados fictícios em preview. 
 - [Google no Supabase Auth](https://supabase.com/docs/guides/auth/social-sign-in/auth-google)
 - [Conversas por link no WhatsApp](https://faq.whatsapp.com/5913398998672934/)
 
-Q04/Q16 — Links diretos para WhatsApp Web no computador e api.whatsapp.com no celular. Copiar mensagem preserva o texto original sem confirmar envio.
+Q04/Q16 — Link wa.me no computador e no celular. Copiar mensagem preserva o texto original sem confirmar envio.
 
 Q16 — Confirmação idempotente na rodada ativa, com até duas novas tentativas após falha de gravação. Demais operações mantêm o controle de versão.

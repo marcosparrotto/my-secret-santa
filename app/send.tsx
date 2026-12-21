@@ -52,9 +52,6 @@ export function Send({
   confirmSend: () => Promise<boolean>;
 }) {
   const [copyStatus, setCopyStatus] = useState("");
-  const mobile =
-    typeof window !== "undefined" &&
-    /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
   const storage = "santa:" + event + ":" + round + ":" + person.id;
   const [pending, P] = useState(
     () => typeof window !== "undefined" && !!sessionStorage.getItem(storage),
@@ -124,7 +121,7 @@ export function Send({
           className="inline-flex rounded-xl bg-green-800 text-white p-3 mt-3 font-semibold"
           target="_blank"
           rel="noopener noreferrer"
-          href={whatsappUrl(person.phone, message, mobile)}
+          href={whatsappUrl(person.phone, message)}
           onClick={() => {
             sessionStorage.setItem(storage, "1");
             P(true);

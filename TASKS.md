@@ -68,3 +68,5 @@ Os cenários acima são testes planejados. A implementação ainda não começou
 - Q04/Q16 — Testes de codificação de emojis e fragmento do convite. Conferência no WhatsApp real pendente.
 
 - Q16 — Confirmação manual sem reenvio e teste de concorrência com revelação.
+
+- Q04 — Restaurado wa.me para todos os dispositivos, mantendo cópia e confirmação.
