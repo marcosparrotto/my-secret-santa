@@ -61,3 +61,5 @@ Separar desenvolvimento, preview e produção, com dados fictícios em preview. 
 - [Plano Hobby](https://vercel.com/docs/plans/hobby)
 - [Google no Supabase Auth](https://supabase.com/docs/guides/auth/social-sign-in/auth-google)
 - [Conversas por link no WhatsApp](https://faq.whatsapp.com/5913398998672934/)
+
+Q04/Q16 — Links diretos para WhatsApp Web no computador e api.whatsapp.com no celular. Copiar mensagem preserva o texto original sem confirmar envio.

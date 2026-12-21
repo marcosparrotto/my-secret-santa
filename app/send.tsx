@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { whatsappUrl } from "./whatsapp";
 import { prepare } from "./prepare";
 import { amount, date, Info, Person } from "./model";
 export function useInvites(event: string, round: number, enabled: boolean) {
@@ -50,6 +51,9 @@ export function Send({
   sent: boolean;
   confirmSend: () => void;
 }) {
+  const [copyStatus, setCopyStatus] = useState("");
+  const mobile = typeof window !== "undefined" &&
+    /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
   const storage = "santa:" + event + ":" + round + ":" + person.id;
   const [pending, P] = useState(
     () => typeof window !== "undefined" && !!sessionStorage.getItem(storage),
@@ -102,12 +106,7 @@ export function Send({
           className="inline-flex rounded-xl bg-green-800 text-white p-3 mt-3 font-semibold"
           target="_blank"
           rel="noopener noreferrer"
-          href={
-            "https://wa.me/" +
-            person.phone +
-            "?text=" +
-            encodeURIComponent(message)
-          }
+          href={whatsappUrl(person.phone, message, mobile)}
           onClick={() => {
             sessionStorage.setItem(storage, "1");
             P(true);
@@ -115,6 +114,25 @@ export function Send({
         >
           {sent ? "Reenviar" : "Enviar"} pelo WhatsApp
         </a>
+      )}
+      {url && (
+        <div>
+          <button
+            type="button"
+            className="soft"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(message);
+                setCopyStatus("Mensagem copiada!");
+              } catch {
+                setCopyStatus("Abra a prévia e copie o texto manualmente.");
+              }
+            }}
+          >
+            Copiar mensagem
+          </button>
+          <span role="status">{copyStatus}</span>
+        </div>
       )}
     </>
   );

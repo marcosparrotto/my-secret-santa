@@ -64,3 +64,5 @@ Os cenários acima são testes planejados. A implementação ainda não começou
 
 - [x] Mensagens com link individual e confirmação manual, rota pública e validação de vigência.
 - [ ] Verificar em produção com conta Google, chave de servidor e telefone do organizador.
+
+- Q04/Q16 — Testes de codificação de emojis e fragmento do convite. Conferência no WhatsApp real pendente.
