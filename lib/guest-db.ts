@@ -14,7 +14,12 @@ export function guestDatabase() {
   )
     throw Error("Use a conexão exclusiva dos convites.");
   return (connection ??= postgres(value, {
-    ssl: { rejectUnauthorized: true },
+    ssl: {
+      rejectUnauthorized: true,
+      ca: process.env.INVITE_CA_BASE64
+        ? Buffer.from(process.env.INVITE_CA_BASE64, "base64").toString("utf8")
+        : undefined,
+    },
     prepare: false,
     max: 1,
     idle_timeout: 10,

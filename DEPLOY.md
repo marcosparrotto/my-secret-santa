@@ -27,3 +27,5 @@ Recurso opcional que requer validação no ambiente de destino. Sem essa configu
 3. Configure INVITE_KEY com outros 32 bytes aleatórios em base64. Nunca reutilize WORKSPACE_KEY. Trocar a chave de convites invalida os links.
 4. Marque segredos como sensíveis. Não use credenciais de administrador do banco. Teste a página de revelação em janela privada com um grupo fictício antes de convidar pessoas.
 5. Em Mensagens, escolha Prévia e Enviar pelo WhatsApp. Confira o destinatário, confirme no aplicativo e registre o envio ao voltar. A entrega é manual.
+
+Se o pooler usar a raiz do Supabase, defina INVITE_CA_BASE64 em Production com o certificado público da autoridade do projeto codificado em base64. Mantenha a verificação de TLS ativa.
