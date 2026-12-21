@@ -6,9 +6,9 @@
 2. Deixe as variáveis de ambiente vazias. O padrão é `portfolio`. Não conecte o Supabase pessoal.
 3. Clique em Deploy. Abra a URL em uma janela anônima e clique em **Explorar demonstração**. O login real e o envio ficam desativados.
 
-## Instância pessoal separada
+## Login e demonstração no mesmo endereço
 
-Use outro projeto Vercel, com acesso de implantação restrito. Nunca carregue segredos em builds de contribuições externas. Previews na Vercel permanecem em modo demonstração. Use as configurações abaixo somente em Production.
+No mesmo projeto, ative o modo pessoal para exibir o botão Google e manter a demonstração pública em /demo. Restrinja quem pode publicar na branch de produção. Nunca carregue segredos em builds de contribuições externas. Previews na Vercel permanecem em modo demonstração. Use as configurações abaixo somente em Production.
 
 - `APP_MODE=personal` libera o painel com login.
 - `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` identificam seu projeto Supabase.

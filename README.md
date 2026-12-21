@@ -35,6 +35,6 @@ Com o servidor local ativo e Chrome instalado, use `node smoke.mjs` e `node scri
 
 ## Limites e privacidade
 
-Use dados fictícios na demonstração. A sessão da aba contém os resultados simulados e pode ser inspecionada pelo visitante. Para um evento real, use uma implantação pessoal separada. Qualquer pessoa com um link individual pode revelar aquele resultado. As contagens não identificam quem clicou.
+Use dados fictícios na demonstração. A sessão da aba contém os resultados simulados e pode ser inspecionada pelo visitante. No modo pessoal, entre com a conta autorizada para acessar os eventos reais. A demonstração permanece isolada em /demo. Qualquer pessoa com um link individual pode revelar aquele resultado. As contagens não identificam quem clicou.
 
 [Implantação](DEPLOY.md) · [Arquitetura](ARCHITECTURE.md) · [Requisitos](PRD.md) · [Segurança](SECURITY.md)

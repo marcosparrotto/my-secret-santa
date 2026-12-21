@@ -369,3 +369,28 @@ u:nth-child(odd) {
 .holiday [role="alert"] {
   color: white;
 }
+
+.landing .access button,
+.demo-entry {
+  position: relative;
+  display: flex;
+  width: min(100%, 320px);
+  min-height: 50px;
+  margin: 16px auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.demo-entry {
+  border: 1px solid #ffdfad;
+  color: #fff4da;
+}
+.demo-entry:hover {
+  background: #ffffff1c;
+}
+.landing :focus-visible {
+  outline: 3px solid #ffdfad;
+  outline-offset: 4px;
+}

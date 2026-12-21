@@ -366,6 +366,9 @@ export default function Panel({ demo }: { demo: boolean }) {
           </Link>
         ) : (
           <form className="access" action={logout}>
+            <Link className="block underline mb-4" href="/demo">
+              Acessar demonstração
+            </Link>
             <button className="soft">Sair</button>
           </form>
         )}

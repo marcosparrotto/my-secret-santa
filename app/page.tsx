@@ -14,7 +14,7 @@ export default async function Entry({
   if (!personal())
     return (
       <main className="winter">
-        <article className="holiday">
+        <article className="holiday landing">
           <TreePine size={48} className="mx-auto" />
           <h1>My Secret Santa</h1>
           <p>
@@ -38,10 +38,13 @@ export default async function Entry({
   if (allowed(data.user) && !error) return <Panel demo={false} />;
   return (
     <main className="winter">
-      <article className="holiday">
+      <article className="holiday landing">
         <TreePine size={48} className="mx-auto" />
         <h1>My Secret Santa</h1>
-        <p>Organize o sorteio e acompanhe as revelações.</p>
+        <p>
+          Organize seu amigo secreto ou experimente um sorteio com dados
+          fictícios.
+        </p>
         {(error || data.user) && (
           <p role="alert">
             {error === "denied" || (!error && data.user)
@@ -54,9 +57,10 @@ export default async function Entry({
         <form className="access" action={data.user ? logout : login}>
           <button>{data.user ? "Sair" : "Entrar com Google"}</button>
         </form>
-        <Link href="/demo" className="underline relative">
-          Explorar demonstração
+        <Link href="/demo" className="demo-entry">
+          Acessar demonstração
         </Link>
+        <p className="text-sm">Sem login · Dados fictícios apenas nesta aba</p>
       </article>
     </main>
   );
