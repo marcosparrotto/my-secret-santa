@@ -2,7 +2,38 @@
 import { useState, useEffect } from "react";
 import { prepare } from "./prepare";
 import { amount, date, Info, Person } from "./model";
+export function useInvites(event: string, round: number, enabled: boolean) {
+  const [attempt, retry] = useState(0);
+  const request = enabled ? event + ":" + round + ":" + attempt : "";
+  const [loaded, set] = useState<{
+    request: string;
+    urls: Record<string, string> | null;
+    error: boolean;
+  }>();
+  useEffect(() => {
+    if (!request) return;
+    let current = true;
+    prepare(event, round)
+      .then((urls) => {
+        if (current) set({ request, urls, error: false });
+      })
+      .catch(() => {
+        if (current) set({ request, urls: null, error: true });
+      });
+    return () => {
+      current = false;
+    };
+  }, [event, round, request]);
+  const active = loaded?.request === request ? loaded : undefined;
+  return {
+    urls: active?.urls,
+    failed: active?.error,
+    retry: () => retry((x) => x + 1),
+  };
+}
 export function Send({
+  url,
+  preview,
   person,
   event,
   round,
@@ -10,6 +41,8 @@ export function Send({
   sent,
   confirmSend,
 }: {
+  url?: string;
+  preview: boolean;
   person: Person;
   event: string;
   round: number;
@@ -17,24 +50,10 @@ export function Send({
   sent: boolean;
   confirmSend: () => void;
 }) {
-  const [url, U] = useState(""),
-    [error, E] = useState(false),
-    [pending, P] = useState(false);
   const storage = "santa:" + event + ":" + round + ":" + person.id;
-  useEffect(() => {
-    let live = true;
-    prepare(event, round, person.id)
-      .then((x) => {
-        if (live) U(x);
-      })
-      .catch(() => {
-        if (live) E(true);
-      });
-    if (sessionStorage.getItem(storage)) queueMicrotask(() => P(true));
-    return () => {
-      live = false;
-    };
-  }, [event, round, person.id, storage]);
+  const [pending, P] = useState(
+    () => typeof window !== "undefined" && !!sessionStorage.getItem(storage),
+  );
   const message = info.text
     .replace(
       /\{(nome|evento|data|local|valor|link)\}/g,
@@ -51,15 +70,8 @@ export function Send({
     .replace(/^(📅|📍|🎁) *$/gm, "");
   return (
     <>
-      <pre>{message}</pre>
-      {error ? (
-        <p>Recarregue o painel para conferir a validade do convite.</p>
-      ) : !url ? (
-        <p>
-          Envio disponível após configurar o domínio HTTPS e a chave do servidor
-          na Vercel.
-        </p>
-      ) : pending ? (
+      {preview && <pre>{message}</pre>}
+      {pending ? (
         <div>
           <p>Você enviou a mensagem para {person.name}?</p>
           <div className="line">
@@ -83,9 +95,11 @@ export function Send({
             </button>
           </div>
         </div>
+      ) : !url ? (
+        <button disabled>Enviar pelo WhatsApp</button>
       ) : (
         <a
-          className="inline-block rounded-xl bg-green-800 text-white p-3 mb-3"
+          className="inline-flex rounded-xl bg-green-800 text-white p-3 mt-3 font-semibold"
           target="_blank"
           rel="noopener noreferrer"
           href={

@@ -56,6 +56,7 @@ export async function visitorWorkspace() {
   const state = unseal(payload, owner_id + ":" + version);
   return {
     owner_id,
+    version,
     state,
     async save() {
       const next = seal(state, owner_id + ":" + (version + 1));

@@ -1,5 +1,5 @@
 "use client";
-import { Send } from "./send";
+import { Send, useInvites } from "./send";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import {
@@ -205,6 +205,12 @@ export default function Panel({ demo }: { demo: boolean }) {
       B(false);
     }
   }
+  const canSend =
+    !demo &&
+    e.active &&
+    !e.closed &&
+    !(Date.parse(e.info.until + "-03:00") <= clock);
+  const invites = useInvites(e.id, e.round, tab === 4 && canSend);
   if (!loaded) return <main>{msg || "Carregando eventos…"}</main>;
   const i = e.info,
     people = e.people,
@@ -736,6 +742,40 @@ export default function Panel({ demo }: { demo: boolean }) {
                   envio.
                 </p>
               )}
+              {demo && (
+                <p>
+                  Envio simulado. Para enviar pelo WhatsApp,{" "}
+                  <Link href="/" className="underline">
+                    entre com Google
+                  </Link>
+                  .
+                </p>
+              )}
+              {locked && done && (
+                <p>
+                  Evento encerrado ou convite vencido. Confira a validade em
+                  Configurações.
+                </p>
+              )}
+              {canSend &&
+                (invites.failed ? (
+                  <section role="alert">
+                    Não foi possível carregar os convites.{" "}
+                    <button onClick={invites.retry}>Tentar novamente</button>
+                  </section>
+                ) : invites.urls === null ? (
+                  <p role="alert">
+                    Envio indisponível neste endereço. Abra o painel de
+                    produção.
+                  </p>
+                ) : !invites.urls ? (
+                  <p role="status">Preparando os links…</p>
+                ) : (
+                  <p>
+                    Confira o destinatário e confirme o envio no WhatsApp.
+                    Depois, registre aqui se enviou.
+                  </p>
+                ))}
               {find}
               {rows.map((p) => (
                 <section key={p.id}>
@@ -756,19 +796,22 @@ export default function Panel({ demo }: { demo: boolean }) {
                       Prévia
                     </button>
                   </div>
+                  {canSend && (
+                    <Send
+                      key={e.id + ":" + e.round + ":" + p.id}
+                      event={e.id}
+                      round={e.round}
+                      person={p}
+                      info={i}
+                      sent={e.sent.includes(p.id)}
+                      url={invites.urls?.[p.id]}
+                      preview={preview === p.id}
+                      confirmSend={() => run("sent", { key: p.id })}
+                    />
+                  )}
                   {preview === p.id && (
                     <>
-                      {!demo && locked && !done ? (
-                        <Send
-                          key={p.id}
-                          event={e.id}
-                          round={e.round}
-                          person={p}
-                          info={i}
-                          sent={e.sent.includes(p.id)}
-                          confirmSend={() => run("sent", { key: p.id })}
-                        />
-                      ) : (
+                      {!canSend && (
                         <pre>
                           {i.text
                             .replace(
