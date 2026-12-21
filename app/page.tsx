@@ -35,7 +35,10 @@ export default async function Entry({
   if (code) redirect("/auth/callback?code=" + encodeURIComponent(code));
   const client = await createActionClient();
   const { data } = await client.auth.getUser();
-  if (allowed(data.user) && !error) return <Panel demo={false} />;
+  if (allowed(data.user) && error !== "logout") {
+    if (error) redirect("/");
+    return <Panel demo={false} />;
+  }
   return (
     <main className="winter">
       <article className="holiday landing">
