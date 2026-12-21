@@ -182,7 +182,7 @@ export default function Panel({ demo }: { demo: boolean }) {
       L(r.events);
       if (r.error) {
         M(r.error);
-        return;
+        return false;
       }
       if (type === "duplicate" || type === "new") {
         I(r.events[0].id);
@@ -199,8 +199,10 @@ export default function Panel({ demo }: { demo: boolean }) {
       if (next !== undefined) go(next);
       else if (type === "save" || type === "extend") M("Alterações salvas.");
       if (type === "reveal") H(r.result);
+      return true;
     } catch {
       M("Falha na conexão. Atualize o painel.");
+      return false;
     } finally {
       B(false);
     }

@@ -1,4 +1,4 @@
-import { Action, blank, EventData, issue, date } from "../app/model";
+import { type Action, blank, type EventData, issue, date } from "../app/model";
 import { draw } from "./draw";
 const randomUUID = () => crypto.randomUUID();
 export function create(name: string): EventData {

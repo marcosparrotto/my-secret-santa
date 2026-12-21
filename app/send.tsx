@@ -49,15 +49,18 @@ export function Send({
   round: number;
   info: Info;
   sent: boolean;
-  confirmSend: () => void;
+  confirmSend: () => Promise<boolean>;
 }) {
   const [copyStatus, setCopyStatus] = useState("");
-  const mobile = typeof window !== "undefined" &&
+  const mobile =
+    typeof window !== "undefined" &&
     /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
   const storage = "santa:" + event + ":" + round + ":" + person.id;
   const [pending, P] = useState(
     () => typeof window !== "undefined" && !!sessionStorage.getItem(storage),
   );
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
   const message = info.text
     .replace(
       /\{(nome|evento|data|local|valor|link)\}/g,
@@ -77,16 +80,31 @@ export function Send({
       {preview && <pre>{message}</pre>}
       {pending ? (
         <div>
+          {failed && (
+            <p role="alert">
+              Não foi possível confirmar. Tente novamente sem reenviar a
+              mensagem.
+            </p>
+          )}
           <p>Você enviou a mensagem para {person.name}?</p>
           <div className="line">
             <button
-              onClick={() => {
+              type="button"
+              disabled={saving}
+              onClick={async () => {
+                setSaving(true);
+                setFailed(false);
+                const saved = await confirmSend();
+                setSaving(false);
+                if (!saved) {
+                  setFailed(true);
+                  return;
+                }
                 sessionStorage.removeItem(storage);
                 P(false);
-                confirmSend();
               }}
             >
-              Sim, enviei
+              {saving ? "Salvando…" : "Sim, enviei"}
             </button>
             <button
               className="soft"
@@ -114,6 +132,19 @@ export function Send({
         >
           {sent ? "Reenviar" : "Enviar"} pelo WhatsApp
         </a>
+      )}
+      {!pending && !sent && (
+        <button
+          type="button"
+          className="soft"
+          onClick={() => {
+            setFailed(false);
+            sessionStorage.setItem(storage, "1");
+            P(true);
+          }}
+        >
+          Já enviei pelo WhatsApp
+        </button>
       )}
       {url && (
         <div>
