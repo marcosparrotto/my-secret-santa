@@ -32,11 +32,11 @@ try {
     await expect(p.getByRole("button", { name: "Editar evento" })).toHaveCount(
       0,
     );
-    await click("Abrir meu presente");
-    await click("Abrir meu presente");
-    await click("Fechar presente");
-    await click("Abrir meu presente");
-    await click("Fechar presente");
+    await click("Revelar meu amigo secreto");
+    await click("Revelar meu amigo secreto");
+    await click("Ocultar resultado");
+    await click("Revelar meu amigo secreto");
+    await click("Ocultar resultado");
     await click("Painel");
     await expect(p.getByText("2 visualizações", { exact: true })).toBeVisible();
     await expect(p.locator(".stats strong").last()).toHaveText("1 / 7");

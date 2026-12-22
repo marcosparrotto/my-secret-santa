@@ -1,5 +1,5 @@
 export const standard =
-  "🎄 *{evento}*\nOlá, {nome}! O sorteio foi realizado!\n📅 {data}\n📍 {local}\n🎁 {valor}\nAbra seu presente: {link}\n🤫 Guarde segredo!";
+  "🎄 *{evento}*\nOlá, {nome}! O sorteio foi realizado!\n📅 {data}\n📍 {local}\n🎁 {valor}\nRevele seu amigo secreto: {link}\n🤫 Guarde segredo!";
 export type Person = {
   id: string;
   name: string;

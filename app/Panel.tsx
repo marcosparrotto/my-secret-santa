@@ -317,7 +317,7 @@ export default function Panel({ demo }: { demo: boolean }) {
             )}
           </div>
           <button disabled={busy} onClick={() => (phase ? H("") : open())}>
-            {phase ? "Fechar presente" : "Abrir meu presente"}
+            {phase ? "Ocultar resultado" : "Revelar meu amigo secreto"}
           </button>
           <p>{i.notes}</p>
         </article>
@@ -564,7 +564,7 @@ export default function Panel({ demo }: { demo: boolean }) {
                     <b>{viewSummary}</b>
                     <p>
                       Inclui suas consultas e aberturas repetidas. A barra de
-                      revelações conta cada presente uma vez.
+                      revelações conta cada participante uma vez.
                     </p>
                   </div>
                   <button className="soft" onClick={() => go(5)}>
@@ -573,7 +573,7 @@ export default function Panel({ demo }: { demo: boolean }) {
                 </section>
               )}
               {owner && locked && !done && (
-                <button onClick={() => G(owner.id)}>Abrir meu presente</button>
+                <button onClick={() => G(owner.id)}>Revelar meu amigo secreto</button>
               )}
               {summary}
               <button className="soft" onClick={() => go(2)}>

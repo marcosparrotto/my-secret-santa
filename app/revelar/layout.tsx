@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 const title = "Revelar amigo secreto";
-const description = "Abra seu presente para descobrir quem você tirou!";
+const description = "Descubra quem você tirou no amigo secreto!";
 
 export const metadata: Metadata = {
   title,

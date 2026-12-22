@@ -72,3 +72,5 @@ Os cenários acima são testes planejados. A implementação ainda não começou
 - Q04 — Restaurado wa.me para todos os dispositivos, mantendo cópia e confirmação.
 
 - Q02 — Prévia de /revelar com título e descrição fixos, sem dados do sorteio.
+
+- Q02/Q27/Q29 — Botão “Revelar meu amigo secreto” antes da contagem no convite, painel e demonstração.

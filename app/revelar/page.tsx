@@ -108,7 +108,7 @@ export default function Reveal() {
           disabled={!!phase}
           onClick={() => (card.result ? C({ ...card, result: "" }) : open())}
         >
-          {card.result ? "Fechar presente" : "Abrir meu presente"}
+          {card.result ? "Ocultar resultado" : "Revelar meu amigo secreto"}
         </button>
         <p>{card.notes}</p>
       </article>
