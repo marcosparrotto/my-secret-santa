@@ -70,3 +70,5 @@ Os cenários acima são testes planejados. A implementação ainda não começou
 - Q16 — Confirmação manual sem reenvio e teste de concorrência com revelação.
 
 - Q04 — Restaurado wa.me para todos os dispositivos, mantendo cópia e confirmação.
+
+- Q02 — Prévia de /revelar com título e descrição fixos, sem dados do sorteio.
